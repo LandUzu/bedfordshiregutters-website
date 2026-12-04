@@ -1,0 +1,37 @@
+[
+  {
+    "path": "index.html",
+    "source_matches_after_removing_edge_injection": true,
+    "edge_injection_present": true
+  },
+  {
+    "path": "gutter-cleaning/index.html",
+    "source_matches_after_removing_edge_injection": true,
+    "edge_injection_present": true
+  },
+  {
+    "path": "fascias-soffits-and-guttering/index.html",
+    "source_matches_after_removing_edge_injection": true,
+    "edge_injection_present": true
+  },
+  {
+    "path": "testimonials/index.html",
+    "source_matches_after_removing_edge_injection": true,
+    "edge_injection_present": true
+  },
+  {
+    "path": "gutter-repairs-and-replacement/index.html",
+    "source_matches_after_removing_edge_injection": true,
+    "edge_injection_present": true
+  },
+  {
+    "path": "contact/index.html",
+    "source_matches_after_removing_edge_injection": true,
+    "edge_injection_present": true
+  },
+  {
+    "path": "media/index.html",
+    "source_matches_after_removing_edge_injection": true,
+    "edge_injection_present": true
+  }
+]

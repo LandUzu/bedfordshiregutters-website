@@ -1,0 +1,114 @@
+.openai/hosting.json
+README.md
+audit/EXPORT-SHA256SUMS.txt
+audit/FILE-LIST.txt
+audit/SHA256SUMS.txt
+audit/html-edge-verification.json
+audit/image-inventory.csv
+audit/live-probes.json
+audit/originals-pending.json
+audit/page-fragments.json
+audit/page-metadata.json
+audit/public-dns.json
+audit/published-file-verification.json
+audit/url-behaviour.json
+cloudflare-pages/404.html
+cloudflare-pages/_redirects
+dist/assets/bfgr-logo.webp
+dist/assets/bletchley-conservatory-finished.webp
+dist/assets/bletchley-conservatory-guttering-detail.webp
+dist/assets/bletchley-conservatory-original-outlet.webp
+dist/assets/christmas-lights.svg
+dist/assets/christmas-snow.svg
+dist/assets/enquiry.js
+dist/assets/fs-g-b-a-20260120_133020b.webp
+dist/assets/fs-g-b-a-20260210_121127a.webp
+dist/assets/garage-gutter-dp-20250128_081942a.webp
+dist/assets/garage-gutter-dp-20250128_151506b.webp
+dist/assets/guter-cleaned-1-20250110_145122b.webp
+dist/assets/guter-cleaned-1-20250110_145305a.webp
+dist/assets/gutter-cleaned-2-20250206_091741b.webp
+dist/assets/gutter-cleaned-2-20250206_093008a.webp
+dist/assets/gutter-cleaned-3-20250206_093436b.webp
+dist/assets/gutter-cleaned-3-20250206_095237a.webp
+dist/assets/gutter-cleaned-5-20250206_095512b.webp
+dist/assets/gutter-cleaned-5-20250206_095740a.webp
+dist/assets/gutter-cleaned-6-20250206_101309b.webp
+dist/assets/gutter-cleaned-6-20250206_103310a.webp
+dist/assets/lewsey-roofline-timber.webp
+dist/assets/lewsey-roofline-underlay.webp
+dist/assets/marsh-farm-fs-g-20260208_133318.webp
+dist/assets/marsh-farm-fs-g-20260208_145716.webp
+dist/assets/marsh-farm-fs-g-20260209_144430.webp
+dist/assets/marsh-farm-fs-g-20260209_151253.webp
+dist/assets/marsh-farm-fs-g-20260209_161355.webp
+dist/assets/marsh-farm-fs-g-20260210_121138.webp
+dist/assets/marsh-farm-fs-g-20260210_121144.webp
+dist/assets/media.js
+dist/assets/new-gutter-20250214_090216b.webp
+dist/assets/new-gutter-20250214_093943a.webp
+dist/assets/newport-pagnell-finished-roofline.webp
+dist/assets/newport-pagnell-roof-before-cleaning.webp
+dist/assets/newport-pagnell-roof-cleaning-in-progress.webp
+dist/assets/running-outlet-repair-20250206_144828b.webp
+dist/assets/running-outlet-repair-20250206_145352a.webp
+dist/assets/santa-hat.svg
+dist/assets/service-drip-felt.webp
+dist/assets/service-fascias-soffits.webp
+dist/assets/service-guttering.webp
+dist/assets/service-roof-repairs.webp
+dist/assets/service-roofline-inspections.webp
+dist/assets/shed-window-install-20250321_124752b.webp
+dist/assets/shed-window-install-20250321_150100a.webp
+dist/assets/site.css
+dist/assets/stony-stratford-eaves-work.webp
+dist/assets/stony-stratford-finished-roofline.webp
+dist/assets/stony-stratford-opened-roof-edge.webp
+dist/assets/waves.svg
+dist/contact/index.html
+dist/fascias-soffits-and-guttering/index.html
+dist/gutter-cleaning/index.html
+dist/gutter-repairs-and-replacement/index.html
+dist/index.html
+dist/media/index.html
+dist/robots.txt
+dist/sitemap.xml
+dist/testimonials/index.html
+originals/BFGR LOGO 7- No BG.png
+originals/BFGR Website pics/FS&G B&A/20260120_133020b.jpg
+originals/BFGR Website pics/FS&G B&A/20260210_121127a.jpg
+originals/BFGR Website pics/Garage Gutter&DP/20250128_081942a.jpg
+originals/BFGR Website pics/Garage Gutter&DP/20250128_151506b.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Guter cleaned 1/20250110_145122b.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Guter cleaned 1/20250110_145305a.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 2/20250206_091741b.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 2/20250206_093008a.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 3/20250206_093436b.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 3/20250206_095237a.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 4/20250206_093436b.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 4/20250206_095237a.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 5/20250206_095512b.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 5/20250206_095740a.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 6/20250206_101309b.jpg
+originals/BFGR Website pics/Gutter cleaning B&A/Gutter cleaned 6/20250206_103310a.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260120_133020.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260120_133032.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260204_134843.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260208_124520.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260208_124730.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260208_133318.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260208_145716.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260209_144430.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260209_151253.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260209_153919.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260209_161355.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260209_161358.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260210_121127.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260210_121138.jpg
+originals/BFGR Website pics/Marsh Farm FS&G/20260210_121144.jpg
+originals/BFGR Website pics/New gutter/20250214_090216b.jpg
+originals/BFGR Website pics/New gutter/20250214_093943a.jpg
+originals/BFGR Website pics/Running outlet repair/20250206_144828b.jpg
+originals/BFGR Website pics/Running outlet repair/20250206_145352a.jpg
+originals/BFGR Website pics/Shed window install/20250321_124752b.jpg
+originals/BFGR Website pics/Shed window install/20250321_150100a.jpg

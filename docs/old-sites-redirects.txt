@@ -1,0 +1,15 @@
+# Migration adapter: copy this file into the deployed dist directory.
+# These reproduce the current Sites path redirects. Domain redirects stay in Cloudflare zone rules.
+/index.html / 307
+/contact /contact/ 307
+/contact/index.html /contact/ 307
+/fascias-soffits-and-guttering /fascias-soffits-and-guttering/ 307
+/fascias-soffits-and-guttering/index.html /fascias-soffits-and-guttering/ 307
+/gutter-cleaning /gutter-cleaning/ 307
+/gutter-cleaning/index.html /gutter-cleaning/ 307
+/gutter-repairs-and-replacement /gutter-repairs-and-replacement/ 307
+/gutter-repairs-and-replacement/index.html /gutter-repairs-and-replacement/ 307
+/media /media/ 307
+/media/index.html /media/ 307
+/testimonials /testimonials/ 307
+/testimonials/index.html /testimonials/ 307

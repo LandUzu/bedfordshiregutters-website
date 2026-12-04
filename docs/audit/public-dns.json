@@ -1,0 +1,234 @@
+[
+  {
+    "name": "bedfordshiregutters.co.uk",
+    "type": "A",
+    "status": 0,
+    "answers": [
+      {
+        "name": "bedfordshiregutters.co.uk.",
+        "type": 1,
+        "TTL": 300,
+        "data": "172.66.3.26"
+      },
+      {
+        "name": "bedfordshiregutters.co.uk.",
+        "type": 1,
+        "TTL": 300,
+        "data": "162.159.143.30"
+      }
+    ]
+  },
+  {
+    "name": "bedfordshiregutters.co.uk",
+    "type": "TXT",
+    "status": 0,
+    "answers": [
+      {
+        "name": "bedfordshiregutters.co.uk.",
+        "type": 16,
+        "TTL": 3600,
+        "data": "google-site-verification=JGOLLz41ygYUUICcjDglhWhGeFfMnMS6G50yAkLqkes"
+      }
+    ]
+  },
+  {
+    "name": "bedfordshiregutters.co.uk",
+    "type": "NS",
+    "status": 0,
+    "answers": [
+      {
+        "name": "bedfordshiregutters.co.uk.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "pat.ns.cloudflare.com."
+      },
+      {
+        "name": "bedfordshiregutters.co.uk.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "kenneth.ns.cloudflare.com."
+      }
+    ]
+  },
+  {
+    "name": "bedfordshiregutters.co.uk",
+    "type": "MX",
+    "status": 0,
+    "answers": [
+      {
+        "name": "bedfordshiregutters.co.uk.",
+        "type": 15,
+        "TTL": 300,
+        "data": "99 route1.mx.cloudflare.net."
+      },
+      {
+        "name": "bedfordshiregutters.co.uk.",
+        "type": 15,
+        "TTL": 300,
+        "data": "98 route2.mx.cloudflare.net."
+      },
+      {
+        "name": "bedfordshiregutters.co.uk.",
+        "type": 15,
+        "TTL": 300,
+        "data": "80 route3.mx.cloudflare.net."
+      }
+    ]
+  },
+  {
+    "name": "www.bedfordshiregutters.co.uk",
+    "type": "A",
+    "status": 0,
+    "answers": [
+      {
+        "name": "www.bedfordshiregutters.co.uk.",
+        "type": 1,
+        "TTL": 300,
+        "data": "104.21.70.19"
+      },
+      {
+        "name": "www.bedfordshiregutters.co.uk.",
+        "type": 1,
+        "TTL": 300,
+        "data": "172.67.217.238"
+      }
+    ]
+  },
+  {
+    "name": "www.bedfordshiregutters.co.uk",
+    "type": "CNAME",
+    "status": 0,
+    "answers": []
+  },
+  {
+    "name": "www.bedfordshiregutters.co.uk",
+    "type": "TXT",
+    "status": 0,
+    "answers": []
+  },
+  {
+    "name": "bedfordshiregutters.com",
+    "type": "A",
+    "status": 0,
+    "answers": [
+      {
+        "name": "bedfordshiregutters.com.",
+        "type": 1,
+        "TTL": 300,
+        "data": "104.21.77.218"
+      },
+      {
+        "name": "bedfordshiregutters.com.",
+        "type": 1,
+        "TTL": 300,
+        "data": "172.67.211.233"
+      }
+    ]
+  },
+  {
+    "name": "bedfordshiregutters.com",
+    "type": "TXT",
+    "status": 0,
+    "answers": []
+  },
+  {
+    "name": "bedfordshiregutters.com",
+    "type": "NS",
+    "status": 0,
+    "answers": [
+      {
+        "name": "bedfordshiregutters.com.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "joan.ns.cloudflare.com."
+      },
+      {
+        "name": "bedfordshiregutters.com.",
+        "type": 2,
+        "TTL": 21600,
+        "data": "aaden.ns.cloudflare.com."
+      }
+    ]
+  },
+  {
+    "name": "bedfordshiregutters.com",
+    "type": "MX",
+    "status": 0,
+    "answers": [
+      {
+        "name": "bedfordshiregutters.com.",
+        "type": 15,
+        "TTL": 300,
+        "data": "22 route1.mx.cloudflare.net."
+      },
+      {
+        "name": "bedfordshiregutters.com.",
+        "type": 15,
+        "TTL": 300,
+        "data": "9 route3.mx.cloudflare.net."
+      },
+      {
+        "name": "bedfordshiregutters.com.",
+        "type": 15,
+        "TTL": 300,
+        "data": "100 route2.mx.cloudflare.net."
+      }
+    ]
+  },
+  {
+    "name": "www.bedfordshiregutters.com",
+    "type": "A",
+    "status": 0,
+    "answers": [
+      {
+        "name": "www.bedfordshiregutters.com.",
+        "type": 1,
+        "TTL": 300,
+        "data": "172.67.211.233"
+      },
+      {
+        "name": "www.bedfordshiregutters.com.",
+        "type": 1,
+        "TTL": 300,
+        "data": "104.21.77.218"
+      }
+    ]
+  },
+  {
+    "name": "www.bedfordshiregutters.com",
+    "type": "CNAME",
+    "status": 0,
+    "answers": []
+  },
+  {
+    "name": "www.bedfordshiregutters.com",
+    "type": "TXT",
+    "status": 0,
+    "answers": []
+  },
+  {
+    "name": "_openai-site-verification.bedfordshiregutters.co.uk",
+    "type": "A",
+    "status": 0,
+    "answers": []
+  },
+  {
+    "name": "_openai-site-verification.bedfordshiregutters.co.uk",
+    "type": "CNAME",
+    "status": 0,
+    "answers": []
+  },
+  {
+    "name": "_openai-site-verification.bedfordshiregutters.co.uk",
+    "type": "TXT",
+    "status": 0,
+    "answers": [
+      {
+        "name": "_openai-site-verification.bedfordshiregutters.co.uk.",
+        "type": 16,
+        "TTL": 300,
+        "data": "openai-site-verification=dy5hXrGyf_fNG4QyAWUAfHRhQ08RTWKODsXOwdBmMzw"
+      }
+    ]
+  }
+]

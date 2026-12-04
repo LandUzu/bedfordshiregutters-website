@@ -1,0 +1,362 @@
+[
+  {
+    "path": "index.html",
+    "status": 200,
+    "same_sha256": false,
+    "size": 11762
+  },
+  {
+    "path": "sitemap.xml",
+    "status": 200,
+    "same_sha256": true,
+    "size": 627
+  },
+  {
+    "path": "robots.txt",
+    "status": 200,
+    "same_sha256": true,
+    "size": 79
+  },
+  {
+    "path": "gutter-cleaning/index.html",
+    "status": 200,
+    "same_sha256": false,
+    "size": 6871
+  },
+  {
+    "path": "fascias-soffits-and-guttering/index.html",
+    "status": 200,
+    "same_sha256": false,
+    "size": 8407
+  },
+  {
+    "path": "assets/marsh-farm-fs-g-20260210_121144.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 153160
+  },
+  {
+    "path": "assets/service-fascias-soffits.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 36464
+  },
+  {
+    "path": "assets/bletchley-conservatory-original-outlet.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 85934
+  },
+  {
+    "path": "assets/newport-pagnell-roof-cleaning-in-progress.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 254188
+  },
+  {
+    "path": "assets/marsh-farm-fs-g-20260209_161355.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 166194
+  },
+  {
+    "path": "assets/service-drip-felt.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 46192
+  },
+  {
+    "path": "assets/guter-cleaned-1-20250110_145305a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 215216
+  },
+  {
+    "path": "assets/stony-stratford-finished-roofline.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 127298
+  },
+  {
+    "path": "assets/gutter-cleaned-5-20250206_095512b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 416732
+  },
+  {
+    "path": "assets/garage-gutter-dp-20250128_081942a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 287966
+  },
+  {
+    "path": "assets/gutter-cleaned-6-20250206_101309b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 170830
+  },
+  {
+    "path": "assets/marsh-farm-fs-g-20260209_151253.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 471070
+  },
+  {
+    "path": "assets/newport-pagnell-roof-before-cleaning.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 286894
+  },
+  {
+    "path": "assets/service-guttering.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 94710
+  },
+  {
+    "path": "assets/new-gutter-20250214_093943a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 234426
+  },
+  {
+    "path": "assets/lewsey-roofline-timber.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 157368
+  },
+  {
+    "path": "assets/site.css",
+    "status": 200,
+    "same_sha256": true,
+    "size": 20322
+  },
+  {
+    "path": "assets/lewsey-roofline-underlay.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 250842
+  },
+  {
+    "path": "assets/gutter-cleaned-2-20250206_093008a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 272126
+  },
+  {
+    "path": "assets/bfgr-logo.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 38846
+  },
+  {
+    "path": "assets/shed-window-install-20250321_150100a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 344270
+  },
+  {
+    "path": "assets/guter-cleaned-1-20250110_145122b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 303078
+  },
+  {
+    "path": "assets/gutter-cleaned-3-20250206_095237a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 237770
+  },
+  {
+    "path": "assets/new-gutter-20250214_090216b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 278300
+  },
+  {
+    "path": "assets/marsh-farm-fs-g-20260210_121138.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 153836
+  },
+  {
+    "path": "assets/gutter-cleaned-2-20250206_091741b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 206826
+  },
+  {
+    "path": "assets/media.js",
+    "status": 200,
+    "same_sha256": true,
+    "size": 1066
+  },
+  {
+    "path": "assets/gutter-cleaned-3-20250206_093436b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 187464
+  },
+  {
+    "path": "assets/shed-window-install-20250321_124752b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 331784
+  },
+  {
+    "path": "assets/running-outlet-repair-20250206_145352a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 259666
+  },
+  {
+    "path": "assets/running-outlet-repair-20250206_144828b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 304576
+  },
+  {
+    "path": "assets/fs-g-b-a-20260210_121127a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 165482
+  },
+  {
+    "path": "assets/newport-pagnell-finished-roofline.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 140894
+  },
+  {
+    "path": "assets/bletchley-conservatory-guttering-detail.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 58218
+  },
+  {
+    "path": "assets/stony-stratford-opened-roof-edge.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 269382
+  },
+  {
+    "path": "assets/santa-hat.svg",
+    "status": 200,
+    "same_sha256": true,
+    "size": 1191
+  },
+  {
+    "path": "assets/service-roof-repairs.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 59950
+  },
+  {
+    "path": "assets/fs-g-b-a-20260120_133020b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 268530
+  },
+  {
+    "path": "assets/gutter-cleaned-6-20250206_103310a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 229904
+  },
+  {
+    "path": "assets/gutter-cleaned-5-20250206_095740a.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 431424
+  },
+  {
+    "path": "assets/stony-stratford-eaves-work.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 251074
+  },
+  {
+    "path": "assets/service-roofline-inspections.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 44852
+  },
+  {
+    "path": "assets/marsh-farm-fs-g-20260208_133318.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 296258
+  },
+  {
+    "path": "assets/marsh-farm-fs-g-20260208_145716.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 281642
+  },
+  {
+    "path": "assets/christmas-lights.svg",
+    "status": 200,
+    "same_sha256": true,
+    "size": 2019
+  },
+  {
+    "path": "assets/christmas-snow.svg",
+    "status": 200,
+    "same_sha256": true,
+    "size": 1435
+  },
+  {
+    "path": "assets/marsh-farm-fs-g-20260209_144430.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 129076
+  },
+  {
+    "path": "assets/bletchley-conservatory-finished.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 127118
+  },
+  {
+    "path": "assets/waves.svg",
+    "status": 200,
+    "same_sha256": true,
+    "size": 208
+  },
+  {
+    "path": "assets/enquiry.js",
+    "status": 200,
+    "same_sha256": true,
+    "size": 3453
+  },
+  {
+    "path": "assets/garage-gutter-dp-20250128_151506b.webp",
+    "status": 200,
+    "same_sha256": true,
+    "size": 286704
+  },
+  {
+    "path": "testimonials/index.html",
+    "status": 200,
+    "same_sha256": false,
+    "size": 17626
+  },
+  {
+    "path": "gutter-repairs-and-replacement/index.html",
+    "status": 200,
+    "same_sha256": false,
+    "size": 8350
+  },
+  {
+    "path": "contact/index.html",
+    "status": 200,
+    "same_sha256": false,
+    "size": 9100
+  },
+  {
+    "path": "media/index.html",
+    "status": 200,
+    "same_sha256": false,
+    "size": 18780
+  }
+]

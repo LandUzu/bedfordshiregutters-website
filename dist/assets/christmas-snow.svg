@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" fill="none">
+  <defs>
+    <g id="flake" stroke="currentColor" stroke-linecap="round">
+      <path id="arm" d="M0 0V-11M-3-8l3 3 3-3"/>
+      <use href="#arm" transform="rotate(60)"/>
+      <use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/>
+      <use href="#arm" transform="rotate(240)"/>
+      <use href="#arm" transform="rotate(300)"/>
+    </g>
+  </defs>
+  <g color="#5488a8" opacity=".39">
+    <use href="#flake" transform="translate(41 32) scale(.8)"/>
+    <use href="#flake" transform="translate(175 83) scale(.54)"/>
+    <use href="#flake" transform="translate(298 38) scale(1.04)"/>
+    <use href="#flake" transform="translate(439 98) scale(.82)"/>
+    <use href="#flake" transform="translate(89 166) scale(1.14)"/>
+    <use href="#flake" transform="translate(366 176) scale(.67)"/>
+  </g>
+  <g color="#608f6e" opacity=".34">
+    <use href="#flake" transform="translate(224 141) scale(.86)"/>
+    <use href="#flake" transform="translate(405 24) scale(.55)"/>
+  </g>
+  <g fill="#79a1ba" opacity=".29">
+    <circle cx="28" cy="117" r="2"/>
+    <circle cx="127" cy="47" r="2.5"/>
+    <circle cx="146" cy="192" r="1.5"/>
+    <circle cx="208" cy="22" r="1.5"/>
+    <circle cx="267" cy="187" r="2.5"/>
+    <circle cx="315" cy="112" r="2"/>
+    <circle cx="388" cy="73" r="1.5"/>
+    <circle cx="451" cy="159" r="2"/>
+  </g>
+</svg>

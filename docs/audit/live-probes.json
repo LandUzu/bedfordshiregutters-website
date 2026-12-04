@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://bedfordshiregutters.co.uk/",
+    "status": 200,
+    "location": null,
+    "content_type": "text/html"
+  },
+  {
+    "url": "http://bedfordshiregutters.co.uk/",
+    "status": 302,
+    "location": "https://bedfordshiregutters.co.uk/",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://www.bedfordshiregutters.co.uk/",
+    "status": 301,
+    "location": "https://bedfordshiregutters.co.uk/",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://bedfordshiregutters.com/",
+    "status": 301,
+    "location": "https://bedfordshiregutters.co.uk/",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://www.bedfordshiregutters.com/",
+    "status": 301,
+    "location": "https://bedfordshiregutters.co.uk/",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/contact",
+    "status": 307,
+    "location": "/contact/",
+    "content_type": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/contact/",
+    "status": 200,
+    "location": null,
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/contact/index.html",
+    "status": 307,
+    "location": "/contact/",
+    "content_type": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/migration-audit-nonexistent-20261204",
+    "status": 404,
+    "location": null,
+    "content_type": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/favicon.ico",
+    "status": 404,
+    "location": null,
+    "content_type": null
+  }
+]

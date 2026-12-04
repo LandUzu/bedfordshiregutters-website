@@ -1,0 +1,191 @@
+[
+  {
+    "url": "https://bedfordshiregutters.co.uk/",
+    "status": 200,
+    "location": null,
+    "content_type": "text/html",
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/media/",
+    "status": 200,
+    "location": null,
+    "content_type": "text/html",
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/media",
+    "status": 307,
+    "location": "/media/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/media/index.html",
+    "status": 307,
+    "location": "/media/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/testimonials/",
+    "status": 200,
+    "location": null,
+    "content_type": "text/html",
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/testimonials",
+    "status": 307,
+    "location": "/testimonials/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/testimonials/index.html",
+    "status": 307,
+    "location": "/testimonials/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/contact/",
+    "status": 200,
+    "location": null,
+    "content_type": "text/html",
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/contact",
+    "status": 307,
+    "location": "/contact/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/contact/index.html",
+    "status": 307,
+    "location": "/contact/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/gutter-cleaning/",
+    "status": 200,
+    "location": null,
+    "content_type": "text/html",
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/gutter-cleaning",
+    "status": 307,
+    "location": "/gutter-cleaning/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/gutter-cleaning/index.html",
+    "status": 307,
+    "location": "/gutter-cleaning/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/gutter-repairs-and-replacement/",
+    "status": 200,
+    "location": null,
+    "content_type": "text/html",
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/gutter-repairs-and-replacement",
+    "status": 307,
+    "location": "/gutter-repairs-and-replacement/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/gutter-repairs-and-replacement/index.html",
+    "status": 307,
+    "location": "/gutter-repairs-and-replacement/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/fascias-soffits-and-guttering/",
+    "status": 200,
+    "location": null,
+    "content_type": "text/html",
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/fascias-soffits-and-guttering",
+    "status": 307,
+    "location": "/fascias-soffits-and-guttering/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/fascias-soffits-and-guttering/index.html",
+    "status": 307,
+    "location": "/fascias-soffits-and-guttering/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/index.html",
+    "status": 307,
+    "location": "/",
+    "content_type": null,
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.co.uk/contact/?reason=drip-felt",
+    "status": 403,
+    "location": null,
+    "content_type": "text/plain; charset=UTF-8",
+    "robots": null
+  },
+  {
+    "url": "http://www.bedfordshiregutters.co.uk/contact/?reason=drip-felt",
+    "status": 301,
+    "location": "https://bedfordshiregutters.co.uk/contact/?reason=drip-felt",
+    "content_type": "text/html; charset=UTF-8",
+    "robots": null
+  },
+  {
+    "url": "https://www.bedfordshiregutters.co.uk/contact/?reason=drip-felt",
+    "status": 301,
+    "location": "https://bedfordshiregutters.co.uk/contact/?reason=drip-felt",
+    "content_type": "text/html; charset=UTF-8",
+    "robots": null
+  },
+  {
+    "url": "http://bedfordshiregutters.com/contact/?reason=drip-felt",
+    "status": 301,
+    "location": "https://bedfordshiregutters.co.uk/contact/?reason=drip-felt",
+    "content_type": "text/html; charset=UTF-8",
+    "robots": null
+  },
+  {
+    "url": "https://bedfordshiregutters.com/contact/?reason=drip-felt",
+    "status": 301,
+    "location": "https://bedfordshiregutters.co.uk/contact/?reason=drip-felt",
+    "content_type": "text/html; charset=UTF-8",
+    "robots": null
+  },
+  {
+    "url": "http://www.bedfordshiregutters.com/contact/?reason=drip-felt",
+    "status": 301,
+    "location": "https://bedfordshiregutters.co.uk/contact/?reason=drip-felt",
+    "content_type": "text/html; charset=UTF-8",
+    "robots": null
+  },
+  {
+    "url": "https://www.bedfordshiregutters.com/contact/?reason=drip-felt",
+    "status": 301,
+    "location": "https://bedfordshiregutters.co.uk/contact/?reason=drip-felt",
+    "content_type": "text/html; charset=UTF-8",
+    "robots": null
+  }
+]

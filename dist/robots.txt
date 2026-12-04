@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bedfordshiregutters.co.uk/sitemap.xml
