@@ -14,5 +14,6 @@ Keep the form's `_next` address pointing at the live .co.uk domain.
 
 ## Other files
 - `dist/404.html` keeps unknown addresses as a proper "not found" page (instead of showing the homepage).
+- `dist/_headers` stops search engines indexing the bedfordshiregutters.pages.dev test addresses.
 - `docs/` holds the migration export notes and audit data from ChatGPT Sites (December 2026). Not published.
 - Original full-size photos are kept in the homelab backups, not in this repository.
