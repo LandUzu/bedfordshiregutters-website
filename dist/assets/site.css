@@ -362,3 +362,10 @@ nav a[aria-current]::after{display:none}
   box-shadow:0 0 0 7px #b6dbd550,0 8px 22px #07468130;
 }
 .quote-bubble[hidden]{display:none}
+.quote-bubble--small{
+  min-height:40px;padding:7px clamp(14px,1.8vw,22px);
+  font-size:clamp(.88rem,1.2vw,1.02rem);
+  background:linear-gradient(115deg,#edf7ff,#effaef) padding-box,
+    linear-gradient(115deg,#a6cce9,#a8d5ac) border-box;
+  box-shadow:0 0 0 4px #b6dcd52a,0 4px 12px #0746811a;
+}
