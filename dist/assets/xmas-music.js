@@ -1,10 +1,10 @@
 /* Christmas music: YouTube's official embedded player showing a playlist of artists' official videos
-   ("Best Modern Xmas Songs", playlist PLO_1AmtK1TMT8eqP3fILtfM_W8LjBxVem). Full songs, free, no account.
+   ("UK Christmas Hits" by Topsify, Warner Music's playlist brand, playlist PLU0GEM8VGq-w). Full songs, free, no account.
    YouTube's rules: the player stays visible at 200x200 or larger, so hiding it pauses the music.
    Browsers don't allow sound before the visitor interacts, so it starts on their first tap/click/key.
    Shuffled; Mute and Skip buttons control it; choices are remembered. */
 (function () {
-  var LIST = 'PLO_1AmtK1TMT8eqP3fILtfM_W8LjBxVem';
+  var LIST = 'PLU0GEM8VGq-w';
   var K_HIDE = 'bfgr-yt-hidden', K_MUTE = 'bfgr-yt-muted';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }

@@ -35,7 +35,7 @@ copies of every large photo and adds `srcset` to the pages, so phones download m
 ## Christmas music
 
 `assets/xmas-music.js` adds YouTube's official embedded player (minimum allowed size, 200x200) bottom-left
-on every page, playing the playlist PLO_1AmtK1TMT8eqP3fILtfM_W8LjBxVem (artists' official videos), shuffled.
+on every page, playing Topsify's "UK Christmas Hits" playlist (PLU0GEM8VGq-w, Warner Music), shuffled.
 It starts on the visitor's first interaction (browsers block sound before that), with Mute, Skip and Hide
 (hide pauses, as YouTube requires the player to stay visible while playing). To remove after Christmas,
 delete the `xmas-music.js` script tags.
