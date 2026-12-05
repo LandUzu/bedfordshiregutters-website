@@ -1,26 +1,68 @@
-/* Christmas music: Spotify's official embedded player showing the Official Charts playlist
-   "Every Official Christmas Number 1". Embedding Spotify's own player is permitted; Spotify handles
-   the music rights. Shown at Spotify's compact size in the bottom-left corner, and visitors can fold
-   it away (remembered). Spotify does not allow its player to start sound by itself. */
+/* Christmas music: YouTube's official embedded player showing a playlist of artists' official videos
+   ("Best Modern Xmas Songs", playlist PLO_1AmtK1TMT8eqP3fILtfM_W8LjBxVem). Full songs, free, no account.
+   YouTube's rules: the player stays visible at 200x200 or larger, so hiding it pauses the music.
+   Browsers don't allow sound before the visitor interacts, so it starts on their first tap/click/key.
+   Shuffled; Mute and Skip buttons control it; choices are remembered. */
 (function () {
-  var PLAYLIST = '21lEKdxOjgSYPhcOctNvZ9', KEY = 'bfgr-spotify-folded';
+  var LIST = 'PLO_1AmtK1TMT8eqP3fILtfM_W8LjBxVem';
+  var K_HIDE = 'bfgr-yt-hidden', K_MUTE = 'bfgr-yt-muted';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var box = document.createElement('div'); box.className = 'xmas-spotify';
-  var bar = document.createElement('button'); bar.type = 'button'; bar.className = 'xs-toggle';
-  var frame = document.createElement('iframe');
-  frame.title = 'Christmas Number 1s playlist on Spotify';
-  frame.src = 'https://open.spotify.com/embed/playlist/' + PLAYLIST + '?utm_source=generator&theme=0';
-  frame.width = '100%'; frame.height = '80'; frame.loading = 'lazy';
-  frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-  frame.setAttribute('frameborder', '0');
-  box.appendChild(bar); box.appendChild(frame); document.body.appendChild(box);
-  function set(folded) {
-    box.classList.toggle('xs-folded', folded);
-    bar.setAttribute('aria-expanded', String(!folded));
-    bar.innerHTML = folded ? '<span aria-hidden="true">♪</span> Christmas No.1s' : '<span aria-hidden="true">–</span> Hide music';
-    put(KEY, folded ? '1' : '0');
+  var hidden = get(K_HIDE) === '1', muted = get(K_MUTE) === '1';
+
+  var box = document.createElement('div'); box.className = 'xmas-yt';
+  box.innerHTML = '<div class="xy-player"><div id="xy-frame"></div></div>' +
+    '<div class="xy-bar"><button type="button" class="xy-mute"></button>' +
+    '<button type="button" class="xy-skip" aria-label="Skip to next song">Skip ⏭</button>' +
+    '<button type="button" class="xy-hide"></button></div>';
+  document.body.appendChild(box);
+  var bMute = box.querySelector('.xy-mute'), bSkip = box.querySelector('.xy-skip'), bHide = box.querySelector('.xy-hide');
+  var player = null, ready = false, started = false;
+
+  function paint() {
+    box.classList.toggle('xy-hidden', hidden);
+    bHide.textContent = hidden ? '♪ Christmas hits' : 'Hide';
+    bHide.setAttribute('aria-label', hidden ? 'Show Christmas music player' : 'Hide music player');
+    bMute.textContent = muted ? 'Unmute' : 'Mute';
+    bMute.setAttribute('aria-pressed', String(muted));
   }
-  bar.addEventListener('click', function () { set(!box.classList.contains('xs-folded')); });
-  set(get(KEY) === '1');
+  function play() {
+    if (!ready || hidden) return;
+    if (muted) player.mute(); else player.unMute();
+    player.setVolume(35); player.playVideo(); started = true;
+  }
+  bMute.addEventListener('click', function (e) {
+    e.stopPropagation(); muted = !muted; put(K_MUTE, muted ? '1' : '0');
+    if (ready) { if (muted) player.mute(); else { player.unMute(); if (!started) play(); } }
+    paint();
+  });
+  bSkip.addEventListener('click', function (e) { e.stopPropagation(); if (ready) { player.nextVideo(); if (muted) player.mute(); else player.unMute(); } });
+  bHide.addEventListener('click', function (e) {
+    e.stopPropagation(); hidden = !hidden; put(K_HIDE, hidden ? '1' : '0'); paint();
+    if (ready) { if (hidden) player.pauseVideo(); else play(); }
+  });
+
+  function kick() {
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { removeEventListener(t, kick, true); });
+    if (!started) play();
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { addEventListener(t, kick, {capture: true, passive: true}); });
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('xy-frame', {
+      width: 200, height: 200, host: 'https://www.youtube-nocookie.com',
+      playerVars: { listType: 'playlist', list: LIST, playsinline: 1, rel: 0, modestbranding: 1, autoplay: 0 },
+      events: {
+        onReady: function () {
+          ready = true; player.setShuffle(true); player.setLoop(true);
+          player.setVolume(35); if (muted) player.mute();
+          // try to start straight away; browsers allow it only after an interaction
+          if (!hidden) { player.playVideo(); setTimeout(function () { if (player.getPlayerState && player.getPlayerState() === 1) started = true; }, 1500); }
+        }
+      }
+    });
+  };
+  var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true;
+  document.head.appendChild(s);
+  paint();
 })();
