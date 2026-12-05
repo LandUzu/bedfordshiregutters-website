@@ -12,6 +12,7 @@
 
   var box = document.createElement('div'); box.className = 'xmas-yt';
   box.innerHTML = '<div class="xy-player"><div id="xy-frame"></div></div>' +
+    '<div class="xy-tap" aria-hidden="true">🔊 Tap anywhere for sound</div>' +
     '<div class="xy-bar"><button type="button" class="xy-mute"></button>' +
     '<button type="button" class="xy-skip" aria-label="Skip to the next song">Next song ⏭</button>' +
     '<button type="button" class="xy-hide"></button></div>';
@@ -29,9 +30,10 @@
     bMute.textContent = muted ? 'Unmute' : 'Mute';
     bMute.setAttribute('aria-pressed', String(muted));
   }
-  function play() {
+  var silent = false;
+  function play(forceMute) {
     if (!ready || hidden) return;
-    if (muted) player.mute(); else player.unMute();
+    if (muted || forceMute) player.mute(); else player.unMute();
     player.setVolume(35);
     var list = player.getPlaylist && player.getPlaylist();
     var saved = null; try { saved = JSON.parse(sessionStorage.getItem('bfgr-yt-pos') || 'null'); } catch (e) {}
@@ -53,8 +55,10 @@
   });
 
   function kick() {
-    ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { removeEventListener(t, kick, true); });
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (t) { removeEventListener(t, kick, true); });
     if (!started) play();
+    else if (silent && !muted) { player.unMute(); player.setVolume(35); }
+    silent = false; box.classList.remove('xy-silent');
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { addEventListener(t, kick, {capture: true, passive: true}); });
 
@@ -73,8 +77,17 @@
         onReady: function () {
           ready = true; player.setShuffle(true); player.setLoop(true);
           player.setVolume(35); if (muted) player.mute();
-          // try to start straight away; browsers allow it only after an interaction
-          if (!hidden) { setTimeout(play, 300); setTimeout(function () { if (player.getPlayerState && player.getPlayerState() !== 1) started = false; }, 1800); }
+          // Start on entry. Browsers allow sound only for sites a visitor already plays media on, so if
+          // that fails, start silently straight away and turn the sound on at the first tap/click/key.
+          if (!hidden) {
+            setTimeout(function () { play(false); }, 200);
+            setTimeout(function () {
+              if (player.getPlayerState() !== 1) {
+                started = false; play(true);
+                if (!muted) { silent = true; box.classList.add('xy-silent'); }
+              }
+            }, 1500);
+          }
         }
       }
     });

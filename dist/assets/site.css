@@ -434,3 +434,6 @@ nav a[aria-current]::after{display:none}
 @media (prefers-reduced-motion:reduce){.qb-sleigh{display:none}}
 .xy-bar .xy-skip{flex:1.6;color:#fff;background:var(--green);border-left:0}
 .xy-bar .xy-skip:hover,.xy-bar .xy-skip:focus-visible{background:var(--green-dark);color:#fff}
+.xy-tap{display:none;position:absolute;left:0;right:0;top:0;padding:6px 8px;background:#a3262ae6;color:#fff;font-size:.74rem;font-weight:800;text-align:center;pointer-events:none}
+.xy-silent .xy-tap{display:block}
+.xmas-yt{position:fixed}
