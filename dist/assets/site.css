@@ -437,3 +437,6 @@ nav a[aria-current]::after{display:none}
 .xy-tap{display:none;position:absolute;left:0;right:0;top:0;padding:6px 8px;background:#a3262ae6;color:#fff;font-size:.74rem;font-weight:800;text-align:center;pointer-events:none}
 .xy-silent .xy-tap{display:block}
 .xmas-yt{position:fixed}
+/* Music panel sits back at 70% opacity; full strength on hover, focus or touch */
+.xmas-yt{opacity:.7;transition:opacity .25s}
+.xmas-yt:hover,.xmas-yt:focus-within,.xmas-yt:active{opacity:1}
