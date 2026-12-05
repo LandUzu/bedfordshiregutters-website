@@ -4,6 +4,7 @@
    interacts, it starts on their first tap, click or key press. The mute button (required for
    accessibility) remembers the visitor's choice, and the music carries on between pages. */
 (function () {
+  var ICON_ON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>', ICON_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>';
   var KEY_MUTE = 'bfgr-music-muted', KEY_POS = 'bfgr-music-pos';
   function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
   function put(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
@@ -25,13 +26,14 @@
 
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'xmas-music';
-  b.innerHTML = '<span aria-hidden="true">♪</span> <span class="xm-label"></span>';
+  b.innerHTML = '<span class="xm-icon"></span><span class="xm-label"></span>';
   document.body.appendChild(b);
   function show() {
     var playing = !a.paused;
     b.setAttribute('aria-pressed', String(playing));
     b.setAttribute('aria-label', playing ? 'Mute Christmas music' : 'Play Christmas music');
-    b.querySelector('.xm-label').textContent = playing ? 'Mute music' : 'Play music';
+    b.querySelector('.xm-label').textContent = playing ? 'Mute' : 'Music off';
+    b.querySelector('.xm-icon').innerHTML = playing ? ICON_ON : ICON_OFF;
     b.title = playing ? 'Mute music' : 'Play Christmas music';
   }
   var TARGET = 0.18, fader;
