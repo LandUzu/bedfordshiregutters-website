@@ -6,7 +6,7 @@ from PIL import Image
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'watermark-logo.png')
-SKIP = ('bfgr-logo', 'icon-', 'apple-touch-icon', 'share-', 'favicon')
+SKIP = ('bfgr-logo', 'icon-', 'apple-touch-icon', 'share-', 'favicon', 'nowm-')  # nowm- = not a BFGR photo, leave unmarked
 WIDTH, MARGIN, OPACITY = 0.18, 0.03, 0.5
 
 logo = Image.open(LOGO).convert('RGBA')

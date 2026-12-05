@@ -24,5 +24,5 @@ Every photo on the live site gets a small BFGR logo stamped bottom-left at 50% o
 This happens automatically when Cloudflare Pages publishes (build command
 `pip install Pillow && python3 scripts/watermark.py dist`), so the photos in this repo
 stay clean originals and any new photo added to `dist/` is watermarked on its next publish.
-Logo, icons and the social share image are skipped. Size/opacity live at the top of
+Only BFGR job photos are stamped: the logo, icons and social share image are skipped, and any non-BFGR image (badge, partner logo, stock picture) can be left unmarked by starting its filename with `nowm-`. Size/opacity live at the top of
 `scripts/watermark.py` (WIDTH, OPACITY).
