@@ -411,3 +411,5 @@ nav a[aria-current]::after{display:none}
 .area-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 18px}
 .area-list li{padding:8px 16px;border-radius:999px;background:linear-gradient(115deg,#edf7ff,#effaef);border:1px solid #cfe3d3;font-weight:700;color:var(--blue)}
 .footer-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+.area-heading{font-size:1rem;margin:18px 0 10px;color:var(--ink)}
+.area-list--small li{padding:5px 12px;font-size:.88rem;font-weight:650}
