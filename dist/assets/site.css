@@ -341,3 +341,24 @@ nav a[aria-current]::after{display:none}
 @media(prefers-reduced-motion:reduce){
   nav a{animation:none;transition:none}
 }
+
+/* Floating "free quote" bubble: same look as the nav bubbles, drifts slowly around the screen. */
+.quote-bubble{
+  position:fixed;left:0;top:0;z-index:60;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:56px;padding:12px clamp(20px,2.5vw,36px);
+  border:2px solid transparent;border-radius:999px;
+  background:linear-gradient(115deg,#edf7ff,#effaef) padding-box,
+    linear-gradient(115deg,var(--blue),var(--green)) border-box;
+  color:var(--blue);font-weight:800;font-size:clamp(1.05rem,1.8vw,1.44rem);line-height:1.25;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 0 0 5px #b6dcd536,0 6px 18px #07468122;
+  will-change:transform;transition:background-color .2s,box-shadow .2s,color .2s;
+}
+.quote-bubble:hover,.quote-bubble:focus-visible{
+  color:var(--green-dark);
+  background:linear-gradient(115deg,#dfedff,#dff3df) padding-box,
+    linear-gradient(115deg,var(--blue),var(--green)) border-box;
+  box-shadow:0 0 0 7px #b6dbd550,0 8px 22px #07468130;
+}
+.quote-bubble[hidden]{display:none}
