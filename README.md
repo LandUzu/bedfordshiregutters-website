@@ -39,3 +39,8 @@ on every page, playing Topsify's "UK Christmas Hits" playlist (PLU0GEM8VGq-w, Wa
 It starts on the visitor's first interaction (browsers block sound before that), with Mute, Skip and Hide
 (hide pauses, as YouTube requires the player to stay visible while playing). To remove after Christmas,
 delete the `xmas-music.js` script tags.
+
+## Domain
+
+Primary address: **https://bfgr.co.uk**. bedfordshiregutters.co.uk, bedfordshiregutters.com and www.* redirect
+to it (Cloudflare redirect rules), keeping the path. Email addresses on @bedfordshiregutters.co.uk still work.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bedfordshiregutters.co.uk/sitemap.xml
+Sitemap: https://bfgr.co.uk/sitemap.xml
