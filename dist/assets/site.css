@@ -414,8 +414,8 @@ nav a[aria-current]::after{display:none}
 .area-heading{font-size:1rem;margin:18px 0 10px;color:var(--ink)}
 .area-list--small li{padding:5px 12px;font-size:.88rem;font-weight:650}
 
-/* Optional Christmas music button (off until tapped) */
-.xmas-music{position:fixed;left:14px;bottom:14px;z-index:61;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #c9a227;background:#fff;color:#a3262a;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 4px 14px #07468122}
-.xmas-music[aria-pressed="true"]{background:#a3262a;color:#fff;border-color:#a3262a}
-.xmas-music span[aria-hidden]{font-size:1.15rem}
-@media(max-width:640px){.xmas-music{padding:6px 12px;font-size:.84rem;min-height:40px}}
+/* Christmas music mute control: small, quiet, out of the way */
+.xmas-music{position:fixed;left:12px;bottom:12px;z-index:61;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #dce5e7;background:#ffffffcc;color:#6b7f8c;font-size:1.05rem;cursor:pointer;opacity:.55;transition:opacity .2s,color .2s;backdrop-filter:blur(2px)}
+.xmas-music:hover,.xmas-music:focus-visible{opacity:1;color:var(--blue)}
+.xmas-music .xm-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.xmas-music[aria-pressed="false"] span[aria-hidden]{text-decoration:line-through}
