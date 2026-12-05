@@ -29,7 +29,11 @@
   function play() {
     if (!ready || hidden) return;
     if (muted) player.mute(); else player.unMute();
-    player.setVolume(35); player.playVideo(); started = true;
+    player.setVolume(35);
+    var list = player.getPlaylist && player.getPlaylist();
+    if (!started && list && list.length > 1) player.playVideoAt(Math.floor(Math.random() * list.length));
+    else player.playVideo();
+    started = true;
   }
   bMute.addEventListener('click', function (e) {
     e.stopPropagation(); muted = !muted; put(K_MUTE, muted ? '1' : '0');
@@ -57,7 +61,7 @@
           ready = true; player.setShuffle(true); player.setLoop(true);
           player.setVolume(35); if (muted) player.mute();
           // try to start straight away; browsers allow it only after an interaction
-          if (!hidden) { player.playVideo(); setTimeout(function () { if (player.getPlayerState && player.getPlayerState() === 1) started = true; }, 1500); }
+          if (!hidden) { setTimeout(play, 300); setTimeout(function () { if (player.getPlayerState && player.getPlayerState() !== 1) started = false; }, 1800); }
         }
       }
     });
