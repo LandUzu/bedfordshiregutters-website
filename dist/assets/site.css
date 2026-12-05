@@ -415,7 +415,8 @@ nav a[aria-current]::after{display:none}
 .area-list--small li{padding:5px 12px;font-size:.88rem;font-weight:650}
 
 /* Christmas music mute control: small and quiet, but clearly a mute button */
-.xmas-music{position:fixed;left:12px;bottom:12px;z-index:61;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid #cdd9de;background:#ffffffe6;color:#3f5666;font-size:.82rem;font-weight:700;cursor:pointer;opacity:.85;box-shadow:0 2px 8px #0746811a}
+.xmas-controls{position:fixed;left:12px;bottom:12px;z-index:61;display:flex;gap:6px}
+.xmas-music,.xmas-skip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid #cdd9de;background:#ffffffe6;color:#3f5666;font-size:.82rem;font-weight:700;cursor:pointer;opacity:.85;box-shadow:0 2px 8px #0746811a}
 .xmas-music:hover,.xmas-music:focus-visible{opacity:1;color:var(--blue);border-color:var(--blue)}
 .xmas-music .xm-icon{display:inline-flex}
 
@@ -425,3 +426,5 @@ nav a[aria-current]::after{display:none}
 .qb-left .qb-sleigh{left:auto;right:calc(100% - 14px);transform:translateY(-62%) scaleX(-1)}
 @media(max-width:640px){.qb-sleigh{width:70px}.quote-bubble--small .qb-sleigh{width:52px}}
 @media (prefers-reduced-motion:reduce){.qb-sleigh{display:none}}
+.xmas-skip{align-items:center;gap:5px;min-height:38px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid #cdd9de;background:#ffffffe6;color:#3f5666;font-size:.82rem;font-weight:700;cursor:pointer;opacity:.85;box-shadow:0 2px 8px #0746811a}
+.xmas-skip:hover,.xmas-skip:focus-visible{opacity:1;color:var(--blue);border-color:var(--blue)}

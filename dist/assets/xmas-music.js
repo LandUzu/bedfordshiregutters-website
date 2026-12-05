@@ -16,18 +16,28 @@
   a.volume = 0; a.preload = 'auto';
   var pos = parseFloat(get(sessionStorage, KEY_POS) || '0');
   a.addEventListener('loadedmetadata', function () { if (pos > 0 && pos < a.duration - 2) a.currentTime = pos; pos = 0; });
-  a.addEventListener('ended', function () {
+  function nextTrack() {
     var next; do { next = 1 + Math.floor(Math.random() * N); } while (next === cur && N > 1);
     cur = next; put(sessionStorage, KEY_TRACK, String(cur));
-    a.src = '/assets/audio/bfgr-seasonal-' + cur + '.mp3'; a.play().catch(function () {});
-  });
+    a.src = '/assets/audio/bfgr-seasonal-' + cur + '.mp3';
+    return a.play();
+  }
+  a.addEventListener('ended', function () { nextTrack().catch(function () {}); });
   put(sessionStorage, KEY_TRACK, String(cur));
   addEventListener('pagehide', function () { put(sessionStorage, KEY_POS, String(a.currentTime || 0)); });
 
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'xmas-music';
   b.innerHTML = '<span class="xm-icon"></span><span class="xm-label"></span>';
-  document.body.appendChild(b);
+  var box = document.createElement('div'); box.className = 'xmas-controls';
+  var sk = document.createElement('button'); sk.type = 'button'; sk.className = 'xmas-skip';
+  sk.setAttribute('aria-label', 'Skip to another track'); sk.title = 'Skip track';
+  sk.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 7-10 7z"/><path d="M19 5v14"/></svg><span>Skip</span>';
+  box.appendChild(b); box.appendChild(sk); document.body.appendChild(box);
+  sk.addEventListener('click', function (e) {
+    e.stopPropagation(); muted = false; put(localStorage, KEY_MUTE, '0');
+    a.volume = Math.max(a.volume, 0.12); nextTrack().then(function () { fadeIn(); show(); }, show);
+  });
   function show() {
     var playing = !a.paused;
     b.setAttribute('aria-pressed', String(playing));
