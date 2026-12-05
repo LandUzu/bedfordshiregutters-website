@@ -17,7 +17,10 @@
     '<button type="button" class="xy-hide"></button></div>';
   document.body.appendChild(box);
   var bMute = box.querySelector('.xy-mute'), bSkip = box.querySelector('.xy-skip'), bHide = box.querySelector('.xy-hide');
-  var player = null, ready = false, started = false;
+  var player = null, ready = false, started = false, resumeAt = 0;
+  addEventListener('pagehide', function () {
+    try { if (ready && started) sessionStorage.setItem('bfgr-yt-pos', JSON.stringify({ i: player.getPlaylistIndex(), t: Math.floor(player.getCurrentTime()) })); } catch (e) {}
+  });
 
   function paint() {
     box.classList.toggle('xy-hidden', hidden);
@@ -31,8 +34,11 @@
     if (muted) player.mute(); else player.unMute();
     player.setVolume(35);
     var list = player.getPlaylist && player.getPlaylist();
-    if (!started && list && list.length > 1) player.playVideoAt(Math.floor(Math.random() * list.length));
-    else player.playVideo();
+    var saved = null; try { saved = JSON.parse(sessionStorage.getItem('bfgr-yt-pos') || 'null'); } catch (e) {}
+    if (!started && list && list.length > 1) {
+      if (saved && saved.i < list.length) { player.playVideoAt(saved.i); resumeAt = saved.t; }
+      else player.playVideoAt(Math.floor(Math.random() * list.length));
+    } else player.playVideo();
     started = true;
   }
   bMute.addEventListener('click', function (e) {
@@ -57,6 +63,13 @@
       width: 200, height: 200, host: 'https://www.youtube-nocookie.com',
       playerVars: { listType: 'playlist', list: LIST, playsinline: 1, rel: 0, modestbranding: 1, autoplay: 0 },
       events: {
+        onStateChange: function (e) {
+          if (e.data === 1 && resumeAt > 5) { player.seekTo(resumeAt, true); resumeAt = 0; }
+          if (e.data === 0) {
+            var n = (player.getPlaylist() || []).length, i = player.getPlaylistIndex();
+            player.playVideoAt(n ? (i + 1) % n : 0);
+          }
+        },
         onReady: function () {
           ready = true; player.setShuffle(true); player.setLoop(true);
           player.setVolume(35); if (muted) player.mute();
