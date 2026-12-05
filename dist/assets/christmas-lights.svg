@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" preserveAspectRatio="none">
   <style>
-    .b{animation:tw var(--d) steps(1,end) var(--o) infinite}
-    @keyframes tw{0%{opacity:1;filter:drop-shadow(0 0 3px currentColor)}
-      18%{opacity:.35;filter:none}31%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}
-      47%{opacity:.4;filter:none}55%{opacity:1;filter:drop-shadow(0 0 3px currentColor)}
-      78%{opacity:.3;filter:none}88%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}}
+    .b{animation-name:tw;animation-timing-function:steps(1,end);animation-iteration-count:infinite}
+    @keyframes tw{0%{opacity:1}18%{opacity:.3}31%{opacity:1}47%{opacity:.35}55%{opacity:1}78%{opacity:.25}88%{opacity:1}}
     @media (prefers-reduced-motion:reduce){.b{animation:none}}
   </style>
   <defs>
@@ -17,22 +14,22 @@
   </defs>
   <path d="M31 14Q42 12 56 13H368Q388 13 388 34V215Q388 235 367 235H32Q12 235 12 215V35Q12 23 19 18"
         fill="none" stroke="#365e50" stroke-width="1.3" opacity=".66"/>
-  <use class="b" style="--d:2.74s;--o:-0.75s" href="#bulb" color="#eab63e" transform="translate(69 13) rotate(167)"/>
-  <use class="b" style="--d:3.78s;--o:-0.36s" href="#bulb" color="#2589c5" transform="translate(126 13) rotate(190)"/>
-  <use class="b" style="--d:3.41s;--o:-1.83s" href="#bulb" color="#ce3443" transform="translate(185 13) rotate(170)"/>
-  <use class="b" style="--d:1.89s;--o:-2.54s" href="#bulb" color="#eab63e" transform="translate(244 13) rotate(189)"/>
-  <use class="b" style="--d:1.82s;--o:-2.17s" href="#bulb" color="#3aa57a" transform="translate(302 13) rotate(169)"/>
-  <use class="b" style="--d:1.92s;--o:-0.45s" href="#bulb" color="#ce3443" transform="translate(359 13) rotate(188)"/>
-  <use class="b" style="--d:3.06s;--o:-4.13s" href="#bulb" color="#eab63e" transform="translate(388 63) rotate(-80)"/>
-  <use class="b" style="--d:2.1s;--o:-1.12s" href="#bulb" color="#2589c5" transform="translate(388 123) rotate(-101)"/>
-  <use class="b" style="--d:3.71s;--o:-4.74s" href="#bulb" color="#3aa57a" transform="translate(388 186) rotate(-82)"/>
-  <use class="b" style="--d:3.55s;--o:-1.98s" href="#bulb" color="#ce3443" transform="translate(354 235) rotate(-9)"/>
-  <use class="b" style="--d:4.82s;--o:-0.23s" href="#bulb" color="#eab63e" transform="translate(293 235) rotate(11)"/>
-  <use class="b" style="--d:4.45s;--o:-1.45s" href="#bulb" color="#2589c5" transform="translate(230 235) rotate(-8)"/>
-  <use class="b" style="--d:2.16s;--o:-0.59s" href="#bulb" color="#3aa57a" transform="translate(169 235) rotate(12)"/>
-  <use class="b" style="--d:2.69s;--o:-4.08s" href="#bulb" color="#ce3443" transform="translate(106 235) rotate(-11)"/>
-  <use class="b" style="--d:2.28s;--o:-2.91s" href="#bulb" color="#eab63e" transform="translate(45 235) rotate(9)"/>
-  <use class="b" style="--d:3.74s;--o:-1.86s" href="#bulb" color="#2589c5" transform="translate(12 183) rotate(81)"/>
-  <use class="b" style="--d:3.45s;--o:-0.31s" href="#bulb" color="#ce3443" transform="translate(12 121) rotate(100)"/>
-  <use class="b" style="--d:1.89s;--o:-1.03s" href="#bulb" color="#3aa57a" transform="translate(12 60) rotate(83)"/>
+  <use class="b" style="animation-duration:2.74s;animation-delay:-0.75s" href="#bulb" color="#eab63e" transform="translate(69 13) rotate(167)"/>
+  <use class="b" style="animation-duration:3.78s;animation-delay:-0.36s" href="#bulb" color="#2589c5" transform="translate(126 13) rotate(190)"/>
+  <use class="b" style="animation-duration:3.41s;animation-delay:-1.83s" href="#bulb" color="#ce3443" transform="translate(185 13) rotate(170)"/>
+  <use class="b" style="animation-duration:1.89s;animation-delay:-2.54s" href="#bulb" color="#eab63e" transform="translate(244 13) rotate(189)"/>
+  <use class="b" style="animation-duration:1.82s;animation-delay:-2.17s" href="#bulb" color="#3aa57a" transform="translate(302 13) rotate(169)"/>
+  <use class="b" style="animation-duration:1.92s;animation-delay:-0.45s" href="#bulb" color="#ce3443" transform="translate(359 13) rotate(188)"/>
+  <use class="b" style="animation-duration:3.06s;animation-delay:-4.13s" href="#bulb" color="#eab63e" transform="translate(388 63) rotate(-80)"/>
+  <use class="b" style="animation-duration:2.1s;animation-delay:-1.12s" href="#bulb" color="#2589c5" transform="translate(388 123) rotate(-101)"/>
+  <use class="b" style="animation-duration:3.71s;animation-delay:-4.74s" href="#bulb" color="#3aa57a" transform="translate(388 186) rotate(-82)"/>
+  <use class="b" style="animation-duration:3.55s;animation-delay:-1.98s" href="#bulb" color="#ce3443" transform="translate(354 235) rotate(-9)"/>
+  <use class="b" style="animation-duration:4.82s;animation-delay:-0.23s" href="#bulb" color="#eab63e" transform="translate(293 235) rotate(11)"/>
+  <use class="b" style="animation-duration:4.45s;animation-delay:-1.45s" href="#bulb" color="#2589c5" transform="translate(230 235) rotate(-8)"/>
+  <use class="b" style="animation-duration:2.16s;animation-delay:-0.59s" href="#bulb" color="#3aa57a" transform="translate(169 235) rotate(12)"/>
+  <use class="b" style="animation-duration:2.69s;animation-delay:-4.08s" href="#bulb" color="#ce3443" transform="translate(106 235) rotate(-11)"/>
+  <use class="b" style="animation-duration:2.28s;animation-delay:-2.91s" href="#bulb" color="#eab63e" transform="translate(45 235) rotate(9)"/>
+  <use class="b" style="animation-duration:3.74s;animation-delay:-1.86s" href="#bulb" color="#2589c5" transform="translate(12 183) rotate(81)"/>
+  <use class="b" style="animation-duration:3.45s;animation-delay:-0.31s" href="#bulb" color="#ce3443" transform="translate(12 121) rotate(100)"/>
+  <use class="b" style="animation-duration:1.89s;animation-delay:-1.03s" href="#bulb" color="#3aa57a" transform="translate(12 60) rotate(83)"/>
 </svg>

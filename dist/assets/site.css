@@ -67,7 +67,7 @@ button,input{font:inherit}
 }
 .logo::before {
   inset: -10px;
-  background: url(christmas-lights.svg?v=twinkle) center / 100% 100% no-repeat;
+  background: url(christmas-lights.svg?v=3) center / 100% 100% no-repeat;
 }
 .logo::after {
   width: clamp(58px, 6.5vw, 88px);
@@ -440,3 +440,7 @@ nav a[aria-current]::after{display:none}
 /* Music panel sits back at 70% opacity; full strength on hover, focus or touch */
 .xmas-yt{opacity:.7;transition:opacity .25s}
 .xmas-yt:hover,.xmas-yt:focus-within,.xmas-yt:active{opacity:1}
+/* Inline fairy lights (animated on mobile too) replace the background-image version once loaded */
+.logo-lights{position:absolute;inset:-10px;pointer-events:none}
+.logo-lights svg{width:100%;height:100%;display:block}
+.logo.has-inline-lights::before{background:none}
