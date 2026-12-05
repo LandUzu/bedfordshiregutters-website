@@ -34,9 +34,7 @@ copies of every large photo and adds `srcset` to the pages, so phones download m
 
 ## Christmas music
 
-`assets/audio/bfgr-seasonal-1..6.mp3` are original acoustic-style tracks (plucked guitar, piano, shaker)
-generated for BFGR by `scripts/make-seasonal-music.py`, including acoustic arrangements of the
-out-of-copyright carols Silent Night and Deck the Halls. No samples or third-party recordings, so no
-music licence is needed. `assets/xmas-music.js` plays them in random order, quietly, starting
-automatically (or on the first tap where browsers block autoplay), with Mute and Skip buttons
-bottom-left. To remove after Christmas, delete the `xmas-music.js` script tags.
+A compact Spotify embed (Official Charts playlist "Every Official Christmas Number 1") sits bottom-left
+on every page via `assets/xmas-music.js`. It uses Spotify's own player, which Spotify permits on other
+sites; visitors press play and can fold it away. To remove after Christmas, delete the `xmas-music.js`
+script tags.
