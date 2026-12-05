@@ -419,12 +419,12 @@ nav a[aria-current]::after{display:none}
 .xy-player{width:200px;height:200px;background:#000}
 .xy-player iframe{display:block;width:200px;height:200px;border:0}
 .xy-bar{display:flex}
-.xy-bar button{flex:1;border:0;border-left:1px solid #e6edf0;background:#f6f9fa;color:#3f5666;font-weight:700;font-size:.74rem;padding:7px 4px;min-height:32px;cursor:pointer}
+.xy-bar button{flex:1;border:0;border-left:1px solid #e6edf0;background:#f6f9fa;color:#3f5666;font-weight:700;font-size:.68rem;padding:7px 2px;min-height:34px;cursor:pointer;white-space:nowrap}
 .xy-bar button:first-child{border-left:0}
 .xy-bar button:hover,.xy-bar button:focus-visible{color:var(--blue);background:#eef5f9}
 .xy-hidden{width:auto}
 .xy-hidden .xy-player{position:absolute;left:-9999px}
-.xy-hidden .xy-mute,.xy-hidden .xy-skip{display:none}
+.xy-hidden .xy-mute,.xy-hidden .xy-skip,.xy-hidden .xy-pause{display:none}
 .xy-hidden .xy-hide{padding:8px 14px;background:#fff}
 /* Santa's sleigh and reindeer pulling each floating bubble (decorative) */
 .qb-sleigh{position:absolute;top:50%;left:calc(100% - 14px);width:92px;aspect-ratio:160/52;transform:translateY(-62%);background:url(sleigh.svg?v=1) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 1px #142b3e33)}
@@ -432,7 +432,7 @@ nav a[aria-current]::after{display:none}
 .qb-left .qb-sleigh{left:auto;right:calc(100% - 14px);transform:translateY(-62%) scaleX(-1)}
 @media(max-width:640px){.qb-sleigh{width:70px}.quote-bubble--small .qb-sleigh{width:52px}}
 @media (prefers-reduced-motion:reduce){.qb-sleigh{display:none}}
-.xy-bar .xy-skip{flex:1.6;color:#fff;background:var(--green);border-left:0}
+.xy-bar .xy-skip{flex:1.1;color:#fff;background:var(--green);border-left:0}
 .xy-bar .xy-skip:hover,.xy-bar .xy-skip:focus-visible{background:var(--green-dark);color:#fff}
 .xy-tap{display:none;position:absolute;left:0;right:0;top:0;padding:6px 8px;background:#a3262ae6;color:#fff;font-size:.74rem;font-weight:800;text-align:center;pointer-events:none}
 .xy-silent .xy-tap{display:block}

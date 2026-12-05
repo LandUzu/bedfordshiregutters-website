@@ -13,10 +13,11 @@
   var box = document.createElement('div'); box.className = 'xmas-yt';
   box.innerHTML = '<div class="xy-player"><div id="xy-frame"></div></div>' +
     '<div class="xy-tap" aria-hidden="true">🔊 Tap anywhere for sound</div>' +
-    '<div class="xy-bar"><button type="button" class="xy-mute"></button>' +
-    '<button type="button" class="xy-skip" aria-label="Skip to the next song">Next song ⏭</button>' +
+    '<div class="xy-bar"><button type="button" class="xy-pause"></button><button type="button" class="xy-mute"></button>' +
+    '<button type="button" class="xy-skip" aria-label="Skip to the next song">Next ⏭</button>' +
     '<button type="button" class="xy-hide"></button></div>';
   document.body.appendChild(box);
+  var bPause = box.querySelector('.xy-pause'), paused = false;
   var bMute = box.querySelector('.xy-mute'), bSkip = box.querySelector('.xy-skip'), bHide = box.querySelector('.xy-hide');
   var player = null, ready = false, started = false, resumeAt = 0;
   addEventListener('pagehide', function () {
@@ -27,7 +28,9 @@
     box.classList.toggle('xy-hidden', hidden);
     bHide.textContent = hidden ? '♪ Christmas hits' : 'Hide';
     bHide.setAttribute('aria-label', hidden ? 'Show Christmas music player' : 'Hide music player');
-    bMute.textContent = muted ? 'Unmute' : 'Mute';
+    bMute.textContent = muted ? '🔈 Unmute' : '🔇 Mute';
+    bPause.textContent = paused ? '▶ Play' : '⏸ Pause';
+    bPause.setAttribute('aria-label', paused ? 'Play music' : 'Pause music');
     bMute.setAttribute('aria-pressed', String(muted));
   }
   var silent = false;
@@ -46,6 +49,12 @@
   bMute.addEventListener('click', function (e) {
     e.stopPropagation(); muted = !muted; put(K_MUTE, muted ? '1' : '0');
     if (ready) { if (muted) player.mute(); else { player.unMute(); if (!started) play(); } }
+    paint();
+  });
+  bPause.addEventListener('click', function (e) {
+    e.stopPropagation(); if (!ready) return;
+    if (player.getPlayerState() === 1) { player.pauseVideo(); paused = true; }
+    else { paused = false; if (!started) play(); else { if (!muted) player.unMute(); player.playVideo(); } }
     paint();
   });
   bSkip.addEventListener('click', function (e) { e.stopPropagation(); if (ready) { player.nextVideo(); if (muted) player.mute(); else player.unMute(); } });
@@ -68,6 +77,7 @@
       playerVars: { listType: 'playlist', list: LIST, playsinline: 1, rel: 0, modestbranding: 1, autoplay: 0 },
       events: {
         onStateChange: function (e) {
+          if (e.data === 1 || e.data === 2) { paused = (e.data === 2); paint(); }
           if (e.data === 1 && resumeAt > 5) { player.seekTo(resumeAt, true); resumeAt = 0; }
           if (e.data === 0) {
             var n = (player.getPlaylist() || []).length, i = player.getPlaylistIndex();
