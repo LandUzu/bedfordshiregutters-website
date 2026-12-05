@@ -432,3 +432,5 @@ nav a[aria-current]::after{display:none}
 .qb-left .qb-sleigh{left:auto;right:calc(100% - 14px);transform:translateY(-62%) scaleX(-1)}
 @media(max-width:640px){.qb-sleigh{width:70px}.quote-bubble--small .qb-sleigh{width:52px}}
 @media (prefers-reduced-motion:reduce){.qb-sleigh{display:none}}
+.xy-bar .xy-skip{flex:1.6;color:#fff;background:var(--green);border-left:0}
+.xy-bar .xy-skip:hover,.xy-bar .xy-skip:focus-visible{background:var(--green-dark);color:#fff}

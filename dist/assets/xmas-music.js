@@ -13,7 +13,7 @@
   var box = document.createElement('div'); box.className = 'xmas-yt';
   box.innerHTML = '<div class="xy-player"><div id="xy-frame"></div></div>' +
     '<div class="xy-bar"><button type="button" class="xy-mute"></button>' +
-    '<button type="button" class="xy-skip" aria-label="Skip to next song">Skip ⏭</button>' +
+    '<button type="button" class="xy-skip" aria-label="Skip to the next song">Next song ⏭</button>' +
     '<button type="button" class="xy-hide"></button></div>';
   document.body.appendChild(box);
   var bMute = box.querySelector('.xy-mute'), bSkip = box.querySelector('.xy-skip'), bHide = box.querySelector('.xy-hide');
