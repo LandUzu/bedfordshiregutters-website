@@ -15,6 +15,7 @@
   var bubbles = defs.map(function (d) {
     var a = document.createElement('a');
     a.className = 'quote-bubble' + d.cls; a.href = d.href; a.textContent = d.text;
+    var sl = document.createElement('span'); sl.className = 'qb-sleigh'; sl.setAttribute('aria-hidden', 'true'); a.appendChild(sl);
     document.body.appendChild(a);
     var b = {el: a, ang: Math.random() * Math.PI * 2, paused: false,
              x: Math.random() * Math.max(1, innerWidth - a.offsetWidth),
@@ -24,7 +25,10 @@
     return b;
   });
 
-  function place(b) { b.el.style.transform = 'translate(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px)'; }
+  function place(b) {
+    b.el.style.transform = 'translate(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px)';
+    var left = Math.cos(b.ang) < 0; if (left !== b.left) { b.left = left; b.el.classList.toggle('qb-left', left); }
+  }
 
   if (still) {                                      // stack them bottom-right, no movement
     var park = function () {
