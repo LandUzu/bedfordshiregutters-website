@@ -1,11 +1,11 @@
-/* "Grab a FREE quote here now" bubble that slowly bounces around the screen on every page.
+/* "Get a FREE quote" bubble that slowly bounces around the screen on every page.
    Pauses while hovered or focused so it is easy to click; stays still for visitors who
    have asked their device to reduce motion. */
 (function () {
   var a = document.createElement('a');
   a.className = 'quote-bubble';
   a.href = '/contact/#enquiry-heading';
-  a.textContent = 'Grab a FREE quote here now';
+  a.textContent = 'Get a FREE quote';
   document.body.appendChild(a);
 
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
