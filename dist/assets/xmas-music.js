@@ -1,6 +1,6 @@
-/* Festive background music: an original music-box recording of traditional, out-of-copyright carols
-   (Jingle Bells, Deck the Halls, We Wish You a Merry Christmas, Silent Night), made for BFGR, so no
-   music licence is needed. Starts automatically; if the browser blocks sound until the visitor
+/* Festive background music: eight original tracks made for BFGR (six original lo-fi seasonal pieces
+   plus lo-fi arrangements of the out-of-copyright carols Silent Night and Deck the Halls), so no
+   music licence is needed. Tracks play in a random order. Starts automatically; if the browser blocks sound until the visitor
    interacts, it starts on their first tap, click or key press. The mute button (required for
    accessibility) remembers the visitor's choice, and the music carries on between pages. */
 (function () {
@@ -9,10 +9,18 @@
   function put(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
   var muted = get(localStorage, KEY_MUTE) === '1';
 
-  var a = new Audio('/assets/audio/christmas-carols.mp3');
-  a.loop = true; a.volume = 0; a.preload = 'auto';
+  var N = 8, KEY_TRACK = 'bfgr-music-track';
+  var cur = parseInt(get(sessionStorage, KEY_TRACK) || '0', 10) || (1 + Math.floor(Math.random() * N));
+  var a = new Audio('/assets/audio/bfgr-seasonal-' + cur + '.mp3');
+  a.volume = 0; a.preload = 'auto';
   var pos = parseFloat(get(sessionStorage, KEY_POS) || '0');
-  a.addEventListener('loadedmetadata', function () { if (pos > 0 && pos < a.duration) a.currentTime = pos; });
+  a.addEventListener('loadedmetadata', function () { if (pos > 0 && pos < a.duration - 2) a.currentTime = pos; pos = 0; });
+  a.addEventListener('ended', function () {
+    var next; do { next = 1 + Math.floor(Math.random() * N); } while (next === cur && N > 1);
+    cur = next; put(sessionStorage, KEY_TRACK, String(cur));
+    a.src = '/assets/audio/bfgr-seasonal-' + cur + '.mp3'; a.play().catch(function () {});
+  });
+  put(sessionStorage, KEY_TRACK, String(cur));
   addEventListener('pagehide', function () { put(sessionStorage, KEY_POS, String(a.currentTime || 0)); });
 
   var b = document.createElement('button');
