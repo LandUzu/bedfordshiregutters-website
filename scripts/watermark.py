@@ -32,3 +32,7 @@ for path in glob.glob(os.path.join(SITE, '**', '*'), recursive=True):
         im.convert('RGB').save(path, 'JPEG', quality=85, optimize=True, progressive=True)
     done += 1
 print(f'watermarked {done} photos')
+
+# Next build step: phone-sized copies of the (now watermarked) photos.
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'responsive.py'), SITE], check=True)

@@ -26,3 +26,8 @@ This happens automatically when Cloudflare Pages publishes (build command
 stay clean originals and any new photo added to `dist/` is watermarked on its next publish.
 Only BFGR job photos are stamped: the logo, icons and social share image are skipped, and any non-BFGR image (badge, partner logo, stock picture) can be left unmarked by starting its filename with `nowm-`. Size/opacity live at the top of
 `scripts/watermark.py` (WIDTH, OPACITY).
+
+## Phone-sized photos
+
+After the watermark, `scripts/responsive.py` (called by `watermark.py`) makes 800px and 1200px
+copies of every large photo and adds `srcset` to the pages, so phones download much smaller files.
