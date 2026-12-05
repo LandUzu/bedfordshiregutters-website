@@ -10,7 +10,7 @@
   function put(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
   var muted = get(localStorage, KEY_MUTE) === '1';
 
-  var N = 8, KEY_TRACK = 'bfgr-music-track';
+  var N = 6, KEY_TRACK = 'bfgr-music-track';
   var cur = parseInt(get(sessionStorage, KEY_TRACK) || '0', 10) || (1 + Math.floor(Math.random() * N));
   var a = new Audio('/assets/audio/bfgr-seasonal-' + cur + '.mp3');
   a.volume = 0; a.preload = 'auto';

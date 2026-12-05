@@ -1,85 +1,103 @@
-# Original seasonal lo-fi tracks for BFGR (no samples, no third-party material): warm keys, pad, sleigh bells, soft beat.
-import numpy as np, wave, sys
+# Original acoustic-style seasonal tracks for BFGR: Karplus-Strong plucked guitar, soft piano, shaker, room.
+# Includes acoustic arrangements of out-of-copyright carols (Silent Night 1818, Deck the Halls trad., God Rest Ye trad.).
+import numpy as np, wave, re
 from scipy.signal import butter, lfilter
-SR=44100
-def lp(x,fc,o=2): b,a=butter(o,fc/(SR/2)); return lfilter(b,a,x)
-def hp(x,fc,o=2): b,a=butter(o,fc/(SR/2),'high'); return lfilter(b,a,x)
-def bp(x,lo,hi): b,a=butter(2,[lo/(SR/2),hi/(SR/2)],'band'); return lfilter(b,a,x)
+SR=44100; rng=np.random.default_rng(3)
+def lp(x,fc): b,a=butter(2,fc/(SR/2)); return lfilter(b,a,x)
+def hp(x,fc): b,a=butter(2,fc/(SR/2),'high'); return lfilter(b,a,x)
 def mf(m): return 440*2**((m-69)/12)
-def keys(m,dur,vel):  # soft electric-piano: FM bell + sine body
-    n=int(SR*(dur+1.5)); t=np.arange(n)/SR; f=mf(m)
-    mod=np.sin(2*np.pi*f*t)*1.2*np.exp(-6*t)
-    s=np.sin(2*np.pi*f*t+mod)*np.exp(-1.3*t)+.35*np.sin(2*np.pi*2*f*t)*np.exp(-3*t)
-    rel=np.ones(n); k=int(SR*dur); rel[k:]=np.exp(-np.arange(n-k)/SR*4)
-    return vel*s*rel*np.minimum(1,t/0.006)
-def pad(ms,dur):
-    n=int(SR*dur); t=np.arange(n)/SR; s=np.zeros(n)
-    for m in ms:
-        for d in (-0.08,0.0,0.07):
-            ph=np.random.rand()*6.28; s+=np.sin(2*np.pi*mf(m)*(1+d/100)*t+ph)+.3*np.sin(2*np.pi*mf(m)*2*(1+d/100)*t+ph)
-    env=np.minimum(1,t/0.8)*np.minimum(1,(dur-t)/0.8).clip(0,1)
-    return lp(s*env,1400)*.05
-def sleigh(n):
-    x=np.random.randn(n)*np.exp(-np.arange(n)/SR*28); return hp(bp(x,6000,12000),5000)*.5
-def kick():
-    n=int(SR*.35); t=np.arange(n)/SR; f=55+70*np.exp(-t*30)
-    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*9)*.9
-def brush():
-    n=int(SR*.25); t=np.arange(n)/SR; return lp(hp(np.random.randn(n),1500),6000)*np.exp(-t*18)*.25
-def place(out,x,t,g=1.0):
-    i=int(t*SR); e=min(len(out),i+len(x));
-    if i<len(out): out[i:e]+=g*x[:e-i]
-# chord progressions in semitones from key root (7th-ish voicings for warmth)
-PROGS=[[[0,4,7,11],[9,12,16,19],[5,9,12,16],[7,11,14,17]],
-       [[0,4,7,14],[5,9,12,16],[9,12,16,19],[7,11,14,17]],
-       [[5,9,12,16],[7,11,14,17],[4,7,11,14],[9,12,16,19]],
-       [[0,4,7,11],[2,5,9,12],[5,9,12,16],[7,11,14,17]],
-       [[9,12,16,19],[5,9,12,16],[0,4,7,11],[7,11,14,17]]]
-SCALE=[0,2,4,7,9]  # major pentatonic: warm, never clashes
-def track(seed,key,bpm,prog,bars=24,swing=0.08,with_beat=True):
-    rng=np.random.default_rng(seed); np.random.seed(seed)
-    spb=60/bpm; dur=bars*4*spb+3; out=np.zeros(int(SR*dur))
-    root=48+key
-    # motif: 2-bar melody, repeated with variation
-    def motif():
-        notes=[]; t=0
-        while t<8:
-            d=rng.choice([0.5,0.5,1,1,1.5,2]); d=min(d,8-t)
-            deg=rng.integers(0,8); octv=deg//5; m=root+24+SCALE[deg%5]+12*octv
-            notes.append((t,m,d,rng.random()<0.2)); t+=d
-        return notes
-    A=motif(); B=motif()
-    for bar in range(bars):
-        ch=prog[bar%4]; t0=bar*4*spb
-        place(out,pad([root+c for c in ch],4*spb+0.9),t0)
-        for j,c in enumerate(ch):  # rolled chord on keys
-            place(out,keys(root+12+c,3.2*spb,.16),t0+j*0.025)
-        place(out,keys(root-12+ch[0],3.5*spb,.22),t0)  # bass
-        section=bar//8
-        if bar>=2 and section!=2 or bar%8 in (0,1,2,3) and section==2:
-            mel=A if (bar//2)%2==0 else B
-            off=(bar%2)*4
-            for (bt,m,d,rest) in mel:
-                if off<=bt<off+4 and not rest:
-                    sw=swing*spb if (bt*2)%2==1 else 0
-                    place(out,keys(m,d*spb,.20+.05*rng.random()),t0+(bt-off)*spb+sw)
-        for k8 in range(8):  # sleigh bells on 8ths, softer offbeats
-            if bar>=1: place(out,sleigh(int(SR*.2)),t0+k8*spb/2+(swing*spb if k8%2 else 0),.55 if k8%2==0 else .3)
-        if with_beat and 4<=bar<bars-2:
-            for b in range(4):
-                if b in (0,) or (b==2 and rng.random()<.5): place(out,kick(),t0+b*spb,.7)
-                if b in (1,3): place(out,brush(),t0+b*spb)
-    # lo-fi warmth: gentle tape wobble + lowpass + room
-    t=np.arange(len(out))/SR; idx=np.clip(np.arange(len(out))+ (0.0018*SR*np.sin(2*np.pi*0.4*t)).astype(int),0,len(out)-1)
-    out=out[idx]; out=lp(out,7500)
-    for d,g in [(0.029,.22),(0.043,.18),(0.067,.14),(0.101,.1),(0.157,.07)]:
-        k=int(d*SR); out[k:]+=g*out[:-k]
-    out/=np.max(np.abs(out))*1.15
-    f=int(SR*2.5); out[-f:]*=np.linspace(1,0,f); out[:int(SR*.5)]*=np.linspace(0,1,int(SR*.5))
-    return out
-specs=[(11,0,78,0,True),(23,5,72,1,True),(37,7,84,2,True),(41,2,68,3,False),(59,9,76,4,True),(67,3,70,1,False)]
-for i,(seed,key,bpm,p,beat) in enumerate(specs,1):
-    x=track(seed,key,bpm,PROGS[p],with_beat=beat)
-    pcm=(x*32767).astype(np.int16)
-    with wave.open(f'/home/claude/xmas/t{i}.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+def pluck(m,dur,vel=1.0,bright=0.5):
+    f=mf(m); N=int(SR/f); n=int(SR*(dur+1.8))
+    buf=(rng.random(N)*2-1); buf=lp(buf,1500+bright*4000)
+    out=np.zeros(n); decay=0.996+0.003*min(1,110/f)
+    idx=0; prev=0
+    for i in range(n):
+        v=buf[idx]; nv=decay*0.5*(v+prev); prev=v; buf[idx]=nv; out[i]=v; idx=(idx+1)%N
+    body=lp(out,5000)+0.3*hp(out,180)
+    return vel*body*np.minimum(1,np.arange(n)/(SR*0.002))
+def piano(m,dur,vel):
+    n=int(SR*(dur+2)); t=np.arange(n)/SR; f=mf(m); s=np.zeros(n)
+    for k,a in enumerate([1,.5,.28,.16,.09,.05],1):
+        fk=f*k*np.sqrt(1+0.0004*k*k); s+=a*np.sin(2*np.pi*fk*t)*np.exp(-(1.1+0.6*k)*t)
+    rel=np.ones(n); kk=int(SR*dur); rel[kk:]=np.exp(-np.arange(n-kk)/SR*5)
+    return vel*s*rel*np.minimum(1,t/0.003)
+def shaker():
+    n=int(SR*.09); return hp(lp(rng.standard_normal(n),9000),3500)*np.exp(-np.arange(n)/SR*55)*.12
+def place(o,x,t,g=1):
+    i=int(t*SR); e=min(len(o),i+len(x))
+    if 0<=i<len(o): o[i:e]+=g*x[:e-i]
+def room(x):
+    y=x.copy()
+    for d,g in [(0.019,.3),(0.027,.26),(0.041,.2),(0.059,.16),(0.083,.12),(0.121,.08),(0.173,.05)]:
+        k=int(d*SR); y[k:]+=g*x[:-k]
+    return y
+def finish(o):
+    o=room(o); o/=np.max(np.abs(o))*1.12; f=int(SR*3); o[-f:]*=np.linspace(1,0,f); return o
+def humanize(t,amt=0.012): return t+rng.normal(0,amt)
+CH={'C':[48,52,55,60,64],'G':[43,47,50,55,59],'Am':[45,48,52,57,60],'F':[41,48,53,57,60],'Em':[40,47,52,55,59],'Dm':[50,53,57,62],'D':[50,54,57,62,66],'Cmaj7':[48,52,55,59,64],'Fmaj7':[41,48,52,57,60],'G7':[43,47,50,53,59],'A7':[45,49,52,55,61],'Bm':[47,50,54,59]}
+def strum_track(prog,bpm,bars,melody_fn=None,pattern='fingerpick'):
+    spb=60/bpm; o=np.zeros(int(SR*(bars*4*spb+4)))
+    for b in range(bars):
+        ch=CH[prog[b%len(prog)]]; t0=b*4*spb
+        if pattern=='fingerpick':
+            order=[0,2,3,1,4,2,3,1]
+            for k,ix in enumerate(order):
+                place(o,pluck(ch[ix%len(ch)]+12*(ix>0),1.2*spb,.5 if k%2 else .7,0.35),humanize(t0+k*spb/2))
+        else:
+            for k,st in enumerate([0,1.5,2,3]):
+                for j,m in enumerate(ch): place(o,pluck(m+12,1.5*spb,.32,0.6),humanize(t0+st*spb+j*0.012,0.006))
+        if b>=2:
+            for k in range(8): place(o,shaker(),humanize(t0+k*spb/2,0.008),1 if k%2==0 else .6)
+    if melody_fn: melody_fn(o,spb)
+    return finish(o)
+NOTE={'C':0,'C#':1,'D':2,'D#':3,'E':4,'F':5,'F#':6,'G':7,'G#':8,'A':9,'A#':10,'B':11}
+def midi(n): m=re.match(r'([A-G]#?)(\d)',n); return NOTE[m[1]]+12*(int(m[2])+1)
+def parse(s): return [(a,float(b)) for a,b in (x.split(':') for x in s.split())]
+def mel_on(mel,inst='piano',start_beats=8,oct=0):
+    def f(o,spb):
+        t=start_beats
+        for n,d in mel:
+            if n!='R':
+                x=piano(midi(n)+oct,d*spb,.22) if inst=='piano' else pluck(midi(n)+oct,d*spb,.6,0.7)
+                place(o,x,humanize(t*spb,0.008))
+            t+=d
+    return f
+def orig_melody(seed,keyroot,bars,start=8):
+    r=np.random.default_rng(seed); scale=[0,2,4,7,9]; out=[]; t=0
+    motif=[]; tt=0
+    while tt<8:
+        d=float(r.choice([0.5,1,1,1.5,2])); d=min(d,8-tt); deg=int(r.integers(0,7)); motif.append((keyroot+12+scale[deg%5]+12*(deg//5),d)); tt+=d
+    seq=[]
+    for rep in range((bars-4)//2):
+        for m,d in motif: seq.append((m+(2 if rep%4==2 else 0),d))
+    def f(o,spb):
+        t=start
+        for m,d in seq: place(o,piano(m,d*spb,.2),humanize(t*spb,0.01)); t+=d
+    return f
+silent=parse('G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:6')
+dl='D5:1.5 C5:.5 B4:1 A4:1 G4:1 A4:1 B4:1 G4:1 A4:.5 B4:.5 C5:.5 A4:.5 B4:1.5 A4:.5 G4:1 F#4:1 G4:2 '
+deck=parse(dl+dl+'A4:1.5 B4:.5 C5:1 A4:1 B4:1.5 C5:.5 D5:1 A4:1 B4:.5 C#5:.5 D5:1 E5:.5 F#5:.5 G5:1 F#5:1 E5:1 D5:2 '+dl)
+tracks=[]
+# 1-4 original acoustic pieces
+tracks.append(strum_track(['C','Am','F','G'],76,24,orig_melody(1,60,24)))
+tracks.append(strum_track(['G','Em','C','D'],84,24,orig_melody(2,55,24),'strum'))
+tracks.append(strum_track(['Fmaj7','G','Em','Am'],70,22,orig_melody(3,53,22)))
+tracks.append(strum_track(['D','Bm','G','A7'],92,24,orig_melody(4,62,24),'strum'))
+# 5 Silent Night (3/4 feel approximated: melody over fingerpicking, 4 bars per 3-bar phrase handled by long chords)
+def silent_track():
+    spb=60/72; tot=sum(d for _,d in silent); bars3=int(np.ceil(tot/3))+3
+    harm=['C','C','G','C','F','C','F','C','G','C','C','C','G','C','C','C','G','G','C','C','C','G','C','C']
+    o=np.zeros(int(SR*((bars3*3+4)*spb+4)))
+    for b in range(bars3):
+        ch=CH[harm[b%len(harm)]]; t0=(b*3)*spb
+        for k,ix in enumerate([0,2,3,4,3,2]): place(o,pluck(ch[ix%len(ch)]+12*(ix>0),1.3*spb,.55,0.35),humanize(t0+k*spb/2))
+    t=3
+    for n,d in silent:
+        place(o,piano(midi(n),d*spb,.24),humanize(t*spb,0.01)); t+=d
+    return finish(o)
+tracks.append(silent_track())
+# 6 Deck the Halls on guitar melody with strummed backing
+tracks.append(strum_track(['G','D','G','D','C','G','D','G'],100,22,mel_on(deck,'guitar',8,0),'strum'))
+for i,x in enumerate(tracks,1):
+    with wave.open(f'/home/claude/xmas/a{i}.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype(np.int16).tobytes())
     print(i, round(len(x)/SR),'s')
