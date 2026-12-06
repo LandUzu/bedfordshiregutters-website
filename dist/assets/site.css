@@ -452,10 +452,14 @@ nav a[aria-current]::after{display:none}
 /* Town line under main headings */
 .h1-place{display:block;font-size:.36em;letter-spacing:-.01em;line-height:1.25;color:var(--muted,#4a5d6b);font-weight:700;margin-top:.45em;max-width:none}
 /* "From £49" starburst price badge */
-.price-star{position:absolute;top:14px;right:14px;z-index:2;width:96px;height:96px;display:grid;place-content:center;text-align:center;color:#fff;background:#2e8b3a;clip-path:polygon(50% 0%,61% 12%,75% 6%,79% 21%,94% 25%,88% 39%,100% 50%,88% 61%,94% 75%,79% 79%,75% 94%,61% 88%,50% 100%,39% 88%,25% 94%,21% 79%,6% 75%,12% 61%,0% 50%,12% 39%,6% 25%,21% 21%,25% 6%,39% 12%);transform:rotate(-8deg);filter:drop-shadow(0 4px 10px #0b213955);line-height:1}
-.price-star span{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-.price-star strong{font-size:1.75rem;font-weight:900;letter-spacing:-.03em}
-@media(max-width:640px){.price-star{width:78px;height:78px;top:10px;right:10px}.price-star strong{font-size:1.4rem}.price-star span{font-size:.62rem}}
+.price-star{position:absolute;top:12px;right:12px;z-index:2;width:136px;height:136px;display:grid;place-content:center;text-align:center;color:#06396b;transform:rotate(-8deg);filter:drop-shadow(0 5px 12px #0b213966);line-height:1}
+.price-star::before,.price-star::after{content:"";position:absolute;clip-path:polygon(50% 0%,61% 12%,75% 6%,79% 21%,94% 25%,88% 39%,100% 50%,88% 61%,94% 75%,79% 79%,75% 94%,61% 88%,50% 100%,39% 88%,25% 94%,21% 79%,6% 75%,12% 61%,0% 50%,12% 39%,6% 25%,21% 21%,25% 6%,39% 12%)}
+.price-star::before{inset:0;background:linear-gradient(135deg,#074681 15%,#2e8b3a 85%)}
+.price-star::after{inset:7px;background:radial-gradient(circle at 40% 35%,#fff59a,#ffe600 45%,#ffd400)}
+.price-star span,.price-star strong{position:relative;z-index:1}
+.price-star span{font-size:.9rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.price-star strong{font-size:2.5rem;font-weight:900;letter-spacing:-.03em}
+@media(max-width:640px){.price-star{width:112px;height:112px;top:8px;right:8px}.price-star::after{inset:6px}.price-star strong{font-size:2.05rem}.price-star span{font-size:.76rem}}
 .price-note{font-weight:650;color:var(--blue,#074681)}
 
 /* Homepage click-to-call and WhatsApp buttons: big, thumb-friendly, full width side by side on phones */
