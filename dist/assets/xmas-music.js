@@ -8,7 +8,8 @@
   var K_HIDE = 'bfgr-yt-hidden', K_MUTE = 'bfgr-yt-muted';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var hidden = get(K_HIDE) === '1', muted = get(K_MUTE) === '1';
+  var hidden = get(K_HIDE) !== '0',   // starts collapsed to a small button until the visitor opens it
+      muted = get(K_MUTE) === '1';
 
   var box = document.createElement('div'); box.className = 'xmas-yt';
   box.innerHTML = '<div class="xy-player"><div id="xy-frame"></div></div>' +
