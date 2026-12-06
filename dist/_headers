@@ -3,3 +3,6 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+/social/*
+  Access-Control-Allow-Origin: https://business.facebook.com
