@@ -2,7 +2,6 @@
   <style>
     .b{will-change:opacity;animation-name:tw;animation-timing-function:steps(1,end);animation-iteration-count:infinite}
     @keyframes tw{0%{opacity:1}18%{opacity:.3}31%{opacity:1}47%{opacity:.35}55%{opacity:1}78%{opacity:.25}88%{opacity:1}}
-    @media (prefers-reduced-motion:reduce){.b{animation:none}}
   </style>
   <defs>
     <g id="bulb">
