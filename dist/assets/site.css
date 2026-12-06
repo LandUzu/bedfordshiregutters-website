@@ -439,7 +439,7 @@ nav a[aria-current]::after{display:none}
 .xy-silent .xy-tap{display:block}
 .xmas-yt{position:fixed}
 /* Music panel sits back at 70% opacity; full strength on hover, focus or touch */
-.xmas-yt{opacity:.45;transition:opacity .25s}
+.xmas-yt{opacity:.6;transition:opacity .25s}
 /* Full strength only while being used: hover on computers, keyboard focus, or a finger on it on phones
    (no :focus-within for touch, which kept it solid after a single tap) */
 @media(hover:hover){.xmas-yt:hover{opacity:1}}
