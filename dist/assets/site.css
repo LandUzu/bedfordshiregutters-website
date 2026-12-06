@@ -468,3 +468,5 @@ nav a[aria-current]::after{display:none}
 .whatsapp-btn:hover{background:#0c6e39}
 @media(max-width:560px){.quick-contact{display:grid;grid-template-columns:1fr 1fr}.quick-contact .button{padding:12px 10px;font-size:.95rem}}
 @media(max-width:340px){.quick-contact{grid-template-columns:1fr}}
+.call-us{display:none}
+@media(max-width:560px){.call-num{display:none}.call-us{display:inline}}
