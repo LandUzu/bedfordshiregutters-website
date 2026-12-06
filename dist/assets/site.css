@@ -474,3 +474,4 @@ nav a[aria-current]::after{display:none}
 @media(max-width:340px){.quick-contact{grid-template-columns:1fr}}
 .call-us{display:none}
 @media(max-width:560px){.call-num{display:none}.call-us{display:inline}}
+.hero-photo img.hero-cleared{object-position:50% 45%}
