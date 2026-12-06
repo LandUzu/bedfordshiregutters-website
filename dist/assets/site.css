@@ -67,7 +67,7 @@ button,input{font:inherit}
 }
 .logo::before {
   inset: -10px;
-  background: url(christmas-lights.svg?v=3) center / 100% 100% no-repeat;
+  background: url(christmas-lights.svg?v=4) center / 100% 100% no-repeat;
 }
 .logo::after {
   width: clamp(58px, 6.5vw, 88px);

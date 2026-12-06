@@ -22,6 +22,8 @@
              y: Math.random() * Math.max(1, innerHeight - a.offsetHeight)};
     ['mouseenter', 'focus', 'touchstart'].forEach(function (e) { a.addEventListener(e, function () { b.paused = true; }, {passive: true}); });
     ['mouseleave', 'blur'].forEach(function (e) { a.addEventListener(e, function () { b.paused = false; }); });
+    // On phones there is no "mouse leave", so a bubble touched while scrolling would stay frozen: start it moving again shortly after the finger lifts
+    ['touchend', 'touchcancel'].forEach(function (e) { a.addEventListener(e, function () { setTimeout(function () { b.paused = false; }, 2500); }, {passive: true}); });
     return b;
   });
 
