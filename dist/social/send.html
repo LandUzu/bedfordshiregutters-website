@@ -1,6 +1,0 @@
-<!DOCTYPE html><html><head><meta name="robots" content="noindex"><title>BFGR social images</title></head><body><p>Sending images…</p><script>
-(async()=>{const names=['09','16','23','30'];const out={};
-for(const n of names){const r=await fetch('/social/nowm-post-2026-12-'+n+'.jpg');out[n]=await r.blob();}
-if(window.opener){window.opener.postMessage({bfgrImages:out},'https://business.facebook.com');document.body.textContent='Sent. You can close this tab.';}
-})();
-</script></body></html>
