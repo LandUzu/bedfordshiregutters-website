@@ -22,6 +22,12 @@ button,input{font:inherit}
   position: relative;
   isolation: isolate;
   background:
+    radial-gradient(ellipse at 84% 20%, #e0f0e2, transparent 58%),
+    linear-gradient(110deg, #fcfdff, #e8f2fa 54%, #f5f9f5);
+}
+/* Christmas decorations only show while <html> has the xmas class (set by logo-lights.js until 6 Jan) */
+.xmas .site-header {
+  background:
     url(christmas-snow.svg) top center / 480px 210px repeat,
     radial-gradient(ellipse at 84% 20%, #e0f0e2, transparent 58%),
     linear-gradient(110deg, #fcfdff, #e8f2fa 54%, #f5f9f5);
@@ -59,17 +65,17 @@ button,input{font:inherit}
   box-shadow: 0 6px 17px #12354b14;
 }
 .logo img{width:100%;height:auto}
-.logo::before,
-.logo::after {
+.xmas .logo::before,
+.xmas .logo::after {
   content: "";
   position: absolute;
   pointer-events: none;
 }
-.logo::before {
+.xmas .logo::before {
   inset: -10px;
   background: url(christmas-lights.svg?v=5) center / 100% 100% no-repeat;
 }
-.logo::after {
+.xmas .logo::after {
   width: clamp(58px, 6.5vw, 88px);
   aspect-ratio: 1;
   top: clamp(-47px, -3.5vw, -34px);
@@ -428,6 +434,7 @@ nav a[aria-current]::after{display:none}
 .xy-hidden .xy-mute,.xy-hidden .xy-skip,.xy-hidden .xy-pause{display:none}
 .xy-hidden .xy-hide{padding:8px 14px;background:#fff}
 /* Santa's sleigh and reindeer pulling each floating bubble (decorative) */
+html:not(.xmas) .qb-sleigh{display:none}
 .qb-sleigh{position:absolute;top:50%;left:calc(100% - 14px);width:92px;aspect-ratio:160/52;transform:translateY(-62%);background:url(sleigh.svg?v=1) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 1px #142b3e33)}
 .quote-bubble--small .qb-sleigh{width:66px}
 .qb-left .qb-sleigh{left:auto;right:calc(100% - 14px);transform:translateY(-62%) scaleX(-1)}
@@ -447,7 +454,7 @@ nav a[aria-current]::after{display:none}
 /* Inline fairy lights (animated on mobile too) replace the background-image version once loaded */
 .logo-lights{position:absolute;inset:-10px;pointer-events:none}
 .logo-lights svg{width:100%;height:100%;display:block}
-.logo.has-inline-lights::before{background:none}
+.xmas .logo.has-inline-lights::before{background:none}
 
 /* Town line under main headings */
 .h1-place{display:block;font-size:.36em;letter-spacing:-.01em;line-height:1.25;color:var(--muted,#4a5d6b);font-weight:700;margin-top:.45em;max-width:none}
